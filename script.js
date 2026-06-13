@@ -10,6 +10,7 @@ let pasdia = 0;
 let tempo = 0;
 let mili;
 let taxa = 10;
+let tutorial = 1;
 let sorte1 = 0;
 let sorte2 = 0;
 let sorte3 = 0;
@@ -19,17 +20,18 @@ let sorte6 = 0;
 let sorte7 = 0;
 let sorte8 = 0;
 let sorte9 = 0;
+let sorte10 = 0;
 
 //(tipo do bloco(0), tipo de planta(1), faze da colheita(2), tem adubo?(3), tem praga?(4), ja foi interagido?(5), produção(6), tem veneno?(7), custo(8))
 let Tr1 = [0, 0, 1, 0, 0, 0, 0, 0];
 let Tr2 = [0, 0, 1, 0, 0, 0, 0, 0, 1000];
-let Tr3 = [0, 0, 1, 0, 0, 0, 0, 0, 2000];
-let Tr4 = [0, 0, 1, 0, 0, 0, 0, 0, 4500];
-let Tr5 = [0, 0, 1, 0, 0, 0, 0, 0, 7000];
-let Tr6 = [0, 0, 1, 0, 0, 0, 0, 0, 10000];
-let Tr7 = [0, 0, 1, 0, 0, 0, 0, 0, 13000];
-let Tr8 = [0, 0, 1, 0, 0, 0, 0, 0, 17000];
-let Tr9 = [0, 0, 1, 0, 0, 0, 0, 0, 20000];
+let Tr3 = [0, 0, 1, 0, 0, 0, 0, 0, 1500];
+let Tr4 = [0, 0, 1, 0, 0, 0, 0, 0, 2500];
+let Tr5 = [0, 0, 1, 0, 0, 0, 0, 0, 3500];
+let Tr6 = [0, 0, 1, 0, 0, 0, 0, 0, 5000];
+let Tr7 = [0, 0, 1, 0, 0, 0, 0, 0, 6500];
+let Tr8 = [0, 0, 1, 0, 0, 0, 0, 0, 8000];
+let Tr9 = [0, 0, 1, 0, 0, 0, 0, 0, 10000];
 
 // imagens:
 
@@ -340,7 +342,7 @@ function draw() {
       soja[3] = 0;
     }
   }
-  fill("lightblue");
+  fill("#7d7d7d");
   rect(1350, 350, 20, 400);
   if (contaminacao < 400 && contaminacao > 0) {
   fill("#15b100");
@@ -364,11 +366,14 @@ function draw() {
   } else if (soja[3] < 0) {
     soja[3] = 0;
   }
+  if((tutorial === 0) === false) {
+  Tutorial();
+  }
 }
 
 function mouseClicked() {
   fullscreen(true);
-  if(pasdia === 0) {
+  if(pasdia === 0 && tutorial === 0) {
     if (mouseX > 1100 && mouseX < 1300 && mouseY > 50 && mouseY < 150 && pasdia === 0) {   
       proximoD();
     }
@@ -420,12 +425,33 @@ function mouseClicked() {
     if (mouseX > 1050 && mouseX < 1150 && mouseY > 700 && mouseY < 800) {   
       Bbloco9();
     }
+    }
+    if (tutorial === 1) {
+    tutorial = 2;
+    } else if (tutorial === 2) {
+    tutorial = 3;
+    } else if (tutorial === 3) {
+    tutorial = 4;
+    } else if (tutorial === 4 && mouseX > 850 && mouseX < 950 && mouseY > 500 && mouseY < 600) {
+    Bbloco1();
+    tutorial = 5;
+   } else if (tutorial === 5 && mouseX > 1100 && mouseX < 1300 && mouseY > 50 && mouseY < 150 && pasdia === 0) {
+    proximoD();
+    tutorial = 6;
+   } else if (tutorial === 6 && pasdia === 0 && mouseX > 55 && mouseX < 162 && mouseY > 225 && mouseY < 345) {
+   Ltrigo();
+   tutorial = 7;
+  } else if (tutorial === 7 && mouseX > 850 && mouseX < 950 && mouseY > 500 && mouseY < 600) {
+  Bbloco1();
+  tutorial = 8;
+  } else if (tutorial === 8) {
+  tutorial = 0;
   }
-
 }
 
 function keyPressed() {
-
+  
+  if(tutorial === 0){
   if (key === '1') {
     mouseV = 1;
   }
@@ -449,6 +475,7 @@ function keyPressed() {
   if (key === '6') {
     mouseV = 6;
   }
+}
 }
 
 function proximoD() {
@@ -556,45 +583,48 @@ function proximoD() {
   
   if (round((dia / 7)) === dia / 7) {
     if ((trigo[1] * 2 - 70 < trigo[2]) === false) {
-      trigo[1] += round(random(-5, 10));
-      trigo[2] += round(random(-5, 10));
+      trigo[1] += round(random(-5, 5));
+      trigo[2] += round(random(-5, 5));
     } else {
-      trigo[1] += round(random(-5, 10));
-      trigo[2] += round(random(-5, 10));
+      trigo[1] += round(random(-5, 5));
+      trigo[2] += round(random(-5, 5));
     }
     if ((milho[1] - 25 < milho[2]) === false) {
-      milho[1] += round(random(-5, 10));
-      milho[2] += round(random(-5, 10));
+      milho[1] += round(random(-5, 5));
+      milho[2] += round(random(-5, 5));
     } else {
-      milho[1] += round(random(-5, 10));
-      milho[2] += round(random(-5, 10));
+      milho[1] += round(random(-5, 5));
+      milho[2] += round(random(-5, 5));
     }
     if ((algodao[1] * 5 - 45 < algodao[2]) === false) {
-      algodao[1] += round(random(-2, 5));
-      algodao[2] += round(random(-2, 5));
+      algodao[1] += round(random(-2, 2));
+      algodao[2] += round(random(-2, 2));
     } else {
-      algodao[1] += round(random(-2, 5));
-      algodao[2] += round(random(-2, 5));
+      algodao[1] += round(random(-2, 2));
+      algodao[2] += round(random(-2, 2));
     }
     if ((soja[1] * 2 - 50 < soja[2]) === false) {
-      soja[1] += round(random(-10, 15));
-      soja[2] += round(random(-10, 15));
+      soja[1] += round(random(-10, 10));
+      soja[2] += round(random(-10, 10));
     } else {
-      soja[1] += round(random(-10, 15));
-      soja[2] += round(random(-10, 15));
+      soja[1] += round(random(-10, 10));
+      soja[2] += round(random(-10, 10));
     }
     if ((adubo[1] < 30 + dia / 2) === false) {
-      adubo[1] += round(random(-15, 20));
+      adubo[1] += round(random(-10, 10));
     } else {
-      adubo[1] += round(random(-15, 20));
+      adubo[1] += round(random(-10, 10));
     }
     if ((veneno[1] < 40 + dia / 1.5) === false) {
-      veneno[1] += round(random(-15, 15));
+      veneno[1] += round(random(-10, 10));
     } else {
-      veneno[1] += round(random(-15, 15));
+      veneno[1] += round(random(-10, 10));
     }
   }
-
+  sorte10 = round(random(1, 100));
+  if(sorte10 < 12 && contaminação > 15) { 
+  contaminacao -= 10;
+  }
   if(round((dia / 30)) === dia / 30) {
       taxa *= 1.3;
     }
@@ -4048,3 +4078,106 @@ function ajustarTela() {
 function windowResized() {
   ajustarTela();
 }
+
+function Tutorial() {
+  if (tutorial === 1){
+  fill("#00000083");
+  rect(0, 0, 1400, 900);
+  textAlign(CENTER);
+  fill("#ffffff");
+  textSize(40);
+  text("Nota do Criador", 700, 220);
+  textSize(30);
+  text("Eu Julio César Maricato desenvolvi esse jogo para o projeto agrinho, ele é uma mistura do genero Tycoon e aqueles classicos simuladores de fazenda, ele foi desenvolvido inteiramente por mim, des da arte a cada linha de código, e espero que gostem do meu jogo", 450, 250, 500);
+  } else if (tutorial === 2) {
+  fill("#00000083");
+  rect(0, 0, 1400, 900);
+  textAlign(CENTER);
+  fill("#ffffff");
+  textSize(40);
+  text("Introdução", 700, 220);
+  textSize(30);
+  text("você recentemente adquiriu uma dívida muito grande, por isso acabou perdendo sua casa e bens, ficando apenas com um pequeno terreno que você nem lembrava que tinha, agora seu objetivo é restabelecer sua vida com esse pequeno pedaço de terra, então esse é um  pequeno tutorial para seguir sua vida rural.", 450, 250, 500);
+  } else if (tutorial === 3) {
+  strokeWeight(0);
+  fill("#00000083");
+  rect(0, 0, 1400, 33);
+  rect(0, 73, 1400, 827);
+  rect(0, 33, 65, 40);
+  rect(331, 33, 1069, 40);
+  textAlign(CENTER);
+  fill("#ffffff");
+  textSize(40);
+  text("Dinheiro", 700, 220);
+  textSize(30);
+  text("Você manteve 100 reais com você, esse dinheiro pode ser usado para comprar sementes de plantas para cultivar, por algum motivo estranho, essas plantas cresces em apenas 4 dias, o que é perfeito para alguem que precisa urgentemente de mais dinheiro", 450, 250, 500);
+  } else if (tutorial === 4) {
+  strokeWeight(0);
+  fill("#00000083");
+  rect(0, 0, 1400, 495);
+  rect(0, 605, 1400, 295);
+  rect(0, 495, 845, 110);
+  rect(955, 495, 445, 110);
+  textAlign(CENTER);
+  fill("#ffffff");
+  textSize(40);
+  text("Terrenos", 400, 220);
+  textSize(30);
+  text("Esse é seu terreno, como pode ver, está cheio de mato, então primeiro é necessário limpar o terreno para poder plantar, click nele para arar, lembre que você pode interagir com um mesmo terreno uma vez por dia.", 150, 250, 500);
+  } else if (tutorial === 5) {
+  strokeWeight(0);
+  fill("#00000083");
+  rect(0, 0, 1400, 50);
+  rect(0, 150, 1400, 750);
+  rect(0, 50, 1100, 100);
+  rect(1300, 50, 200, 100);
+  textAlign(CENTER);
+  fill("#ffffff");
+  textSize(40);
+  text("Passando o dia", 400, 220);
+  textSize(30);
+  text("Agora que você arou o terreno, é hora de descançar um pouco, para isso, é possivel passar o dia, quando passar o dia, você vai gastar um pouco com despesas, vender todos os produtos que colher, suas plantações vão crescer, é imporante dizer que suas despesas aumentam todo mês", 150, 250, 500);
+  } else if (tutorial === 6 && pasdia === 0) {
+  strokeWeight(0);
+  fill("#00000083");
+  rect(0, 0, 1400, 225);
+  rect(0, 345, 1400, 555);
+  rect(0, 225, 55, 120);
+  rect(162, 225, 1238, 120);
+  textAlign(CENTER);
+  fill("#ffffff");
+  textSize(40);
+  text("Plantando", 700, 220);
+  textSize(30);
+  text("Agora em outro dia e com o terreno preparado, ja podemos plantar, no começo, escolha uma semente que queira plantar, lembre que você precisa guarrdar dinheiro para suas despesas, então vamos começar com o trigo, click para comprar, em seguida interaja com seu terreno para plantar", 150, 250, 500);
+  } else if (tutorial === 7) {
+  strokeWeight(0);
+  fill("#00000083");
+  rect(0, 0, 1400, 495);
+  rect(0, 605, 1400, 295);
+  rect(0, 495, 845, 110);
+  rect(955, 495, 445, 110);
+  textAlign(CENTER);
+  fill("#ffffff");
+  textSize(40);
+  text("Plantando", 400, 220);
+  textSize(30);
+  text("Agora em outro dia e com o terreno preparado, ja podemos plantar, no começo, escolha uma semente que queira plantar, lembre que você precisa guarrdar dinheiro para suas despesas, então vamos começar com o trigo, click para comprar, em seguida interaja com seu terreno para plantar", 150, 250, 500);
+  } else if (tutorial === 8) {
+  strokeWeight(0);
+  fill("#00000083");
+  rect(0, 0, 1400, 350);
+  rect(0, 750, 1400, 150);
+  rect(0, 350, 1350, 400);
+  rect(1370, 350, 40, 400);
+  textAlign(CENTER);
+  fill("#ffffff");
+  textSize(40);
+  text("Tutorial", 400, 220);
+  textSize(30);
+  text("Agora vou explicar mais algumas coisas, essa barra ao lado é o quão contaminado o solo está, não deixe ela chegar no topo, se não o governo vai te dar uma bela multa, alem disso você tem outro grande inimigo, o aumento e queda dos valores, toda semana os preos aumentam ou diminuem, então é sempre bom ficar esperto, e por ultimo, as pragas, elas podem aparecer nas suas plantações, certifique-se de verificar se elas invadiram sua lavoura antes que elas a destruam", 150, 250, 700);
+  }
+}
+
+
+// rect(1350, 350, 20, 400);
